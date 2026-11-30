@@ -214,15 +214,47 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
 
       <!-- Notification Bell -->
       <div class="relative">
-        <button type="button" id="bell-btn" onclick="toggleMenu('bell-menu')" class="relative grid h-11 w-11 place-items-center rounded-full hover:bg-blush cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion" aria-label="Notifications, 3 unread" aria-haspopup="true" aria-expanded="false" aria-controls="bell-menu">
+        <button type="button" id="bell-btn" onclick="toggleMenu('bell-menu')" class="relative grid h-11 w-11 place-items-center rounded-full hover:bg-blush cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion" aria-label="Notifications, 1 urgent compliance alert and 3 unread" aria-haspopup="true" aria-expanded="false" aria-controls="bell-menu">
           <i data-lucide="bell" aria-hidden="true" class="ic-md"></i>
-          <span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-passion ring-2 ring-white" aria-hidden="true"></span>
+          <span class="absolute right-2.5 top-2.5 flex h-2.5 w-2.5" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-passion opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-passion ring-2 ring-white"></span>
+          </span>
         </button>
-        <div id="bell-menu" class="menu absolute right-0 top-[calc(100%+8px)] max-sm:fixed max-sm:inset-x-3 max-sm:top-[64px] max-sm:w-auto hidden w-80 rounded-2xl border border-line bg-white p-2 shadow-xl z-50">
-          <div class="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-muted">Notifications</div>
-          <button type="button" onclick="openEventDrawer(0)" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10"><i data-lucide="calendar" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Gen A Networking Session</span><span class="block text-xs text-muted">16 April · Connect · Learn · Grow</span></span></button>
-          <button type="button" onclick="nav('skills')" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10"><i data-lucide="award" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Core Banking Fundamentals at 80%</span><span class="block text-xs text-muted">Complete your checklist to advance</span></span></button>
-          <button type="button" onclick="nav('inside')" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10"><i data-lucide="clock" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Week 3 Onboarding Check-in</span><span class="block text-xs text-muted">First project contribution underway</span></span></button>
+        <div id="bell-menu" class="menu absolute right-0 top-[calc(100%+8px)] max-sm:fixed max-sm:inset-x-3 max-sm:top-[64px] max-sm:w-auto hidden w-80 sm:w-96 rounded-2xl border border-line bg-white p-2.5 shadow-xl z-50">
+          <div class="flex items-center justify-between px-2.5 py-1.5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-muted">Notifications</span>
+            <span class="rounded-full bg-blush px-2 py-0.5 text-[11px] font-bold text-passion">1 Urgent</span>
+          </div>
+
+          <!-- Pinned Urgent Compliance Disclaimer -->
+          <div class="mt-1 rounded-xl border-2 border-passion/80 bg-gradient-to-br from-blush via-blush/55 to-white p-3.5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-passion text-white shadow-sm">
+                <i data-lucide="shield-alert" aria-hidden="true" class="ic-md"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-sm font-bold text-inspire">Mandatory Compliance Training</span>
+                  <span class="rounded-full bg-passion px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Action Required</span>
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-enrich/90">
+                  Complete your compliance training and visit the <strong>Absa Learning Portal</strong> frequently to ensure your compliance is up to date. Uncompleted compliance training will result in <strong>system lock-out</strong>, costing you working time and delaying your programme progress.
+                </p>
+                <button type="button" onclick="hideMenus();toast('Opening Absa Learning Portal — Mandatory Compliance Training...')"
+                  class="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-passion px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-hope cursor-pointer">
+                  <i data-lucide="external-link" aria-hidden="true" style="width:13px;height:13px"></i>
+                  <span>Open Absa Learning Portal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-1.5 divide-y divide-line/50">
+            <button type="button" onclick="openEventDrawer(0)" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10 shrink-0"><i data-lucide="calendar" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Gen A Networking Session</span><span class="block text-xs text-muted">16 April · Connect · Learn · Grow</span></span></button>
+            <button type="button" onclick="nav('skills')" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10 shrink-0"><i data-lucide="award" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Skills Quest Certifications</span><span class="block text-xs text-muted">Explore your programme specialisation paths</span></span></button>
+            <button type="button" onclick="nav('inside')" class="flex w-full gap-3 rounded-xl p-3 text-left hover:bg-blush cursor-pointer"><span class="icon-tile h-10 w-10 shrink-0"><i data-lucide="clock" aria-hidden="true"></i></span><span><span class="block text-sm font-semibold">Week 3 Onboarding Check-in</span><span class="block text-xs text-muted">First project contribution underway</span></span></button>
+          </div>
         </div>
       </div>
 
@@ -398,7 +430,7 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
      PAGE 2: ROADMAP PAGE (Matches Roadmap Page.png)
      - Keeps walking avatar & red footprints on the mountain trail (>= md)
      - Shows a clean vertical Month Stepper on phones (< md)
-     - Clicking a pin jumps to the corresponding Skills Quest cluster
+     - Clicking a pin opens the Skills Quest page
      - Clicking 'View full programme roadmap' opens the compact Month Pop-Drawer
 ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="page" id="page-roadmap" aria-labelledby="h-roadmap">
@@ -458,15 +490,15 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
               <p id="focus-prog-label" class="text-xs font-semibold uppercase tracking-[.14em] text-white/80">YOUR PROGRAMME</p>
               <h2 class="mt-0.5 text-2xl font-bold leading-tight">Current Focus</h2>
             </div>
-            <span id="focus-month" class="mb-1 shrink-0 whitespace-nowrap text-sm font-semibold text-white/95">Month 6 of 24</span>
+            <span id="focus-month" class="mb-1 shrink-0 whitespace-nowrap text-sm font-semibold text-white/95">Month 0 of 24</span>
           </div>
           <div class="flex items-center gap-5 rounded-xl bg-white p-5 md:p-6">
             <div class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-blush text-passion md:h-20 md:w-20">
-              <i id="focus-icon" data-lucide="lightbulb" aria-hidden="true" style="width:34px;height:34px"></i>
+              <i id="focus-icon" data-lucide="rocket" aria-hidden="true" style="width:34px;height:34px"></i>
             </div>
             <div class="min-w-0 flex-1">
-              <h3 id="focus-title" class="h2-card">Build &amp; Belong</h3>
-              <p id="focus-desc" class="hidden sm:block mt-1 text-sm leading-relaxed text-muted">Strengthen your skills, build meaningful connections and find your place.</p>
+              <h3 id="focus-title" class="h2-card">Month 0 Programme onboarding</h3>
+              <p id="focus-desc" class="hidden sm:block mt-1 text-sm leading-relaxed text-muted">Complete structured induction, systems setup, division orientation, and meet your line manager &amp; buddy.</p>
               <button type="button" onclick="nav('skills')" class="btn-primary mt-4">
                 <span>Continue learning</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
@@ -538,11 +570,11 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     PAGE 3: SKILLS QUEST (Matches Skills Quest.jpg)
-     - 4 Skill Cluster Tabs
-     - 3-Column Skill Cards with Red Top Border Stripe
+     PAGE 3: SKILLS QUEST (Programme → Specialisation → Certifications)
+     - Programme-specific Specialisation Tabs
+     - 3-Column Certification Cards with Red Top Border Stripe
      - Career Coaching Dark Burgundy Banner
-     - Unlockable Skill Badges + My Certification Checklist (moves Roadmap Avatar!)
+     - Dynamic Certification Checklist & Unlockable Skill Badges (moves Roadmap Avatar!)
 ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="page" id="page-skills" aria-labelledby="h-skills">
   <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-7 md:px-8 lg:px-10">
@@ -557,9 +589,12 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
     <!-- Header -->
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <p class="eyebrow">CERTIFICATIONS &amp; SKILLS</p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <p class="eyebrow">CERTIFICATIONS &amp; SKILLS</p>
+          <span id="sq-prog-chip" class="chip">CIB Division · 5 Specialisations</span>
+        </div>
         <h1 id="h-skills" tabindex="-1" class="page-h1 mt-1.5 focus:outline-none">Skills Quest</h1>
-        <p class="page-sub">Earn certifications and build expertise across your division’s key skill clusters.</p>
+        <p id="sq-sub" class="page-sub">Choose a specialisation in your programme to explore and track your certification pathway.</p>
         <span class="accent-bar"></span>
       </div>
       <div class="hidden sm:flex flex-col items-end gap-2">
@@ -570,7 +605,7 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
       </div>
     </div>
 
-    <!-- Cluster Selector: Custom Dropdown on Mobile (< md), Segmented Pill Tabs on Tablet/Desktop (>= md) -->
+    <!-- Specialisation Selector: Custom Dropdown on Mobile (< md), Segmented Pill Tabs on Tablet/Desktop (>= md) -->
     <div class="mt-6">
       <!-- Mobile Custom Dropdown (< md) -->
       <div class="relative md:hidden">
@@ -582,26 +617,26 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
               <i id="sq-dd-icon" data-lucide="layers" aria-hidden="true" class="ic-md"></i>
             </span>
             <div class="min-w-0">
-              <span class="block text-[11px] font-semibold uppercase tracking-[.12em] text-hope">Skill Cluster</span>
-              <span id="sq-dd-label" class="block truncate text-[15px] font-bold text-enrich">Business Banking</span>
+              <span class="block text-[11px] font-semibold uppercase tracking-[.12em] text-hope">Specialisation</span>
+              <span id="sq-dd-label" class="block truncate text-[15px] font-bold text-enrich">Investment Banking</span>
             </div>
           </div>
           <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blush text-passion">
             <i data-lucide="chevron-down" aria-hidden="true" class="ic-sm"></i>
           </span>
         </button>
-        <div id="sq-dd-menu" role="listbox" aria-label="Select skill cluster"
+        <div id="sq-dd-menu" role="listbox" aria-label="Select specialisation"
           class="menu absolute left-0 right-0 top-[calc(100%+8px)] hidden rounded-2xl border border-line bg-white p-2 shadow-xl z-40"></div>
       </div>
 
-      <!-- Desktop Segmented Cluster Tabs (>= md) -->
+      <!-- Desktop Segmented Specialisation Tabs (>= md) -->
       <div class="hidden md:block">
-        <div id="sq-tabs" role="tablist" aria-label="Skill clusters" class="inline-flex flex-wrap rounded-full border border-line bg-white p-1"></div>
+        <div id="sq-tabs" role="tablist" aria-label="Specialisations" class="inline-flex flex-wrap rounded-full border border-line bg-white p-1"></div>
       </div>
     </div>
 
-    <!-- 3-Column Skill Cards Grid -->
-    <div id="sq-grid" role="tabpanel" aria-labelledby="sq-tab-bb" class="mt-6 grid gap-4 md:gap-6 md:grid-cols-3"></div>
+    <!-- 3-Column Certification Cards Grid -->
+    <div id="sq-grid" role="tabpanel" class="mt-6 grid gap-4 md:gap-6 md:grid-cols-3"></div>
 
     <!-- Career Coaching Banner -->
     <div class="mt-6 flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-inspire to-hope px-4 py-4 sm:px-6 sm:py-5 text-white shadow-[0_4px_24px_rgba(119,2,30,.12)] sm:flex-row sm:items-center">
@@ -622,17 +657,83 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
       </button>
     </div>
 
+    <!-- Learning & Career Platforms (Absa Learning Portal, Udemy Business, Workday) -->
+    <div class="card mt-6 p-4 sm:p-5 md:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="h2-card">Learning &amp; Career Platforms</h2>
+          <p class="small">Quick access to your mandatory compliance portal, on-demand courses, and HR career tools</p>
+        </div>
+        <span class="chip">
+          <i data-lucide="shield-check" aria-hidden="true" class="ic-sm"></i>
+          <span>Single Sign-On Enabled</span>
+        </span>
+      </div>
+
+      <div class="mt-4 grid gap-3.5 md:grid-cols-3">
+        <!-- 1. Absa Learning Portal -->
+        <button type="button" onclick="toast('Opening Absa Learning Portal...')"
+          class="group flex items-start justify-between gap-3 rounded-xl border border-line bg-canvas/45 p-4 text-left transition hover:border-passion/40 hover:bg-blush/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="icon-tile h-10 w-10 rounded-xl shrink-0">
+              <i data-lucide="graduation-cap" aria-hidden="true" class="ic-md"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-enrich group-hover:text-passion transition">Absa Learning Portal</span>
+              <p class="mt-0.5 text-xs text-muted leading-snug">Mandatory compliance training, internal banking academy &amp; policy attestations.</p>
+              <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-passion">
+                <i data-lucide="alert-circle" aria-hidden="true" style="width:12px;height:12px"></i>Check frequently to stay compliant
+              </span>
+            </div>
+          </div>
+          <i data-lucide="external-link" aria-hidden="true" class="ic-sm text-muted group-hover:text-passion shrink-0 mt-0.5"></i>
+        </button>
+
+        <!-- 2. Udemy Business -->
+        <button type="button" onclick="toast('Opening Udemy Business learning portal...')"
+          class="group flex items-start justify-between gap-3 rounded-xl border border-line bg-canvas/45 p-4 text-left transition hover:border-passion/40 hover:bg-blush/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="icon-tile h-10 w-10 rounded-xl shrink-0">
+              <i data-lucide="play-circle" aria-hidden="true" class="ic-md"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-enrich group-hover:text-passion transition">Udemy Business</span>
+              <p class="mt-0.5 text-xs text-muted leading-snug">On-demand video courses, certification practice exams &amp; hands-on technical labs.</p>
+              <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-hope">Full Absa enterprise access</span>
+            </div>
+          </div>
+          <i data-lucide="external-link" aria-hidden="true" class="ic-sm text-muted group-hover:text-passion shrink-0 mt-0.5"></i>
+        </button>
+
+        <!-- 3. Workday -->
+        <button type="button" onclick="toast('Opening Workday portal...')"
+          class="group flex items-start justify-between gap-3 rounded-xl border border-line bg-canvas/45 p-4 text-left transition hover:border-passion/40 hover:bg-blush/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="icon-tile h-10 w-10 rounded-xl shrink-0">
+              <i data-lucide="briefcase" aria-hidden="true" class="ic-md"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-sm font-bold text-enrich group-hover:text-passion transition">Workday</span>
+              <p class="mt-0.5 text-xs text-muted leading-snug">Log certification study leave, track rotation objectives &amp; manage your career profile.</p>
+              <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-hope">HR, study leave &amp; performance</span>
+            </div>
+          </div>
+          <i data-lucide="external-link" aria-hidden="true" class="ic-sm text-muted group-hover:text-passion shrink-0 mt-0.5"></i>
+        </button>
+      </div>
+    </div>
+
     <!-- My Certification Checklist + Cool Unlockable Badges -->
-    <div class="card mt-6 overflow-hidden">
+    <div id="sq-checklist-card" class="card mt-6 overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 sm:px-5 md:px-6 py-4">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <h2 class="h2-card">My Certification Checklist</h2>
           <span id="cl-roadmap-pill" class="chip max-w-full">
             <i data-lucide="footprints" aria-hidden="true" class="ic-sm"></i>
-            <span class="truncate">Roadmap Position: Month 6 of 24</span>
+            <span class="truncate">Roadmap Position: Month 0 of 24</span>
           </span>
         </div>
-        <span id="cl-stat" class="text-sm font-bold text-enrich">0 / 4 complete</span>
+        <span id="cl-stat" class="text-sm font-bold text-enrich">0 / 0 complete</span>
       </div>
 
       <!-- Thin Progress Bar -->
@@ -653,7 +754,7 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
               <i data-lucide="sparkles" aria-hidden="true" class="text-passion ic-sm"></i>
               <span class="caption text-inspire">Earned Skill Badges</span>
             </div>
-            <p class="mt-1 text-sm text-muted">Tick off certifications above to unlock badges and advance your avatar on the Roadmap.</p>
+            <p class="mt-1 text-sm text-muted">Start certifications above to add them to your checklist, then tick them off to unlock badges and advance your avatar on the Roadmap.</p>
           </div>
           <button type="button" onclick="nav('roadmap')" class="link self-start sm:shrink-0">
             <span>See avatar progress on Roadmap</span>
@@ -832,7 +933,7 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
 
             <!-- Emilia Pietersen (People and Culture) -->
             <button type="button" onclick="toast('Opening profile: Emilia Pietersen (People and Culture)...')" class="group relative h-44 w-full overflow-hidden rounded-xl bg-enrich text-left cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-passion/30">
-              <img loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85" alt="Emilia Pietersen" class="h-full w-full object-cover object-[center_20%] transition duration-300 group-hover:scale-105">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=focalpoint&fp-y=0.35&w=800&h=500&q=85" alt="Emilia Pietersen" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105">
               <div class="absolute inset-0 bg-gradient-to-t from-enrich/90 via-enrich/35 to-transparent"></div>
               <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
                 <div class="text-base font-bold leading-tight">Emilia Pietersen</div>
@@ -1007,7 +1108,7 @@ body:has(.video-modal.on) .overlay { backdrop-filter: none; -webkit-backdrop-fil
                 </div>
                 <div class="mt-4 pt-3 border-t border-passion/10 flex items-center justify-between text-xs text-muted">
                   <span id="voice-program" class="font-bold text-inspire">Corporate &amp; Investment Banking</span>
-                  <span class="text-xs text-muted">Verified Graduate Alum</span>
+                  <span class="text-xs text-muted">Graduate Alum</span>
                 </div>
               </div>
             </div>
@@ -1232,8 +1333,6 @@ const MILESTONES = [
     sub2: 'Programme onboarding',
     side: 'r',
     icon: 'rocket',
-    cluster: 'bb',
-    clusterName: 'Business Banking',
     desc: 'Complete structured induction, systems setup, division orientation, and meet your line manager & buddy.'
   },
   {
@@ -1243,9 +1342,7 @@ const MILESTONES = [
     sub2: '',
     side: 'r',
     icon: 'lightbulb',
-    cluster: 'bb',
-    clusterName: 'Business Banking',
-    desc: 'Strengthen your core banking and cloud foundations, build meaningful connections, and complete your first rotation.'
+    desc: 'Strengthen your core banking and technical foundations, build meaningful connections, and complete your first rotation.'
   },
   {
     m: 12, f: 0.55,
@@ -1254,9 +1351,7 @@ const MILESTONES = [
     sub2: '',
     side: 'r',
     icon: 'sprout',
-    cluster: 'ppb',
-    clusterName: 'Personal & Private Banking',
-    desc: 'Transition into your second 6-month rotation, apply CRM & digital skills to live projects, and pass your mid-programme review.'
+    desc: 'Transition into your second 6-month rotation, apply your specialisation skills to live projects, and pass your mid-programme review.'
   },
   {
     m: 18, f: 0.78,
@@ -1265,9 +1360,7 @@ const MILESTONES = [
     sub2: '',
     side: 'r',
     icon: 'flag',
-    cluster: 'se',
-    clusterName: 'Service Engineering',
-    desc: 'Lead cross-functional initiatives, pitch at Dragon’s Den, build advanced data/engineering solutions, and mentor incoming graduates.'
+    desc: 'Lead cross-functional initiatives, pitch at Dragon’s Den, advance your specialist certifications, and mentor incoming graduates.'
   },
   {
     m: 24, f: 1.00,
@@ -1276,9 +1369,7 @@ const MILESTONES = [
     sub2: '& What’s Next',
     side: 'r',
     icon: 'trophy',
-    cluster: 'cy',
-    clusterName: 'Cybersecurity',
-    desc: 'Deliver your final graduate showcase, complete all priority certifications, and step into your permanent role at Absa.'
+    desc: 'Deliver your final graduate showcase, complete your certification pathway, and step into your permanent role at Absa.'
   }
 ];
 
@@ -1288,18 +1379,13 @@ const PROGRAMMES = [
     short: 'CIB Division',
     long: 'Corporate & Investment Banking',
     icon: 'trending-up',
-    defaultCluster: 'bb',
-    desc: 'Develop expertise in corporate banking, investment products and financial markets alongside senior deal-makers across Africa.',
-    tags: ['Investment Banking', 'Capital Markets', 'Origination'],
-    courses: [
-      { name: 'Corporate & Investment Banking Markets', basePct: 80 },
-      { name: 'Financial Modelling & Deal Structuring', basePct: 60 },
-      { name: 'ESG & Sustainable Finance Leadership', basePct: 28 }
-    ],
+    defaultSpec: 'cib-ib',
+    desc: 'Develop expertise in corporate and investment banking, financial markets, corporate finance, investment analysis and financial modelling.',
+    tags: ['Investment Banking', 'Capital Markets', 'Corporate Finance'],
     roleTasks: [
       'CIB Market Desk Rotation',
       'Live Deal Memo Contribution',
-      'FAIS & Capital Markets Certs',
+      'CFA & FMVA Certifications',
       'Month 6 Desk Review',
       'VP Mentor Deal Debrief'
     ],
@@ -1311,18 +1397,13 @@ const PROGRAMMES = [
     short: 'QLA Technology',
     long: 'Quantum Leap Accelerator',
     icon: 'settings',
-    defaultCluster: 'se',
-    desc: 'Fast-track your technology career through cloud engineering, data platforms and AI-driven product development.',
-    tags: ['Cloud Engineering', 'Data & AI', 'DevSecOps'],
-    courses: [
-      { name: 'AWS Cloud & Microservices Architecture', basePct: 82 },
-      { name: 'Databricks Lakehouse & AI Pipelines', basePct: 64 },
-      { name: 'DevSecOps & Engineering Leadership', basePct: 30 }
-    ],
+    defaultSpec: 'qla-swe',
+    desc: 'Develop technical expertise in software engineering, cloud computing, data, artificial intelligence, cybersecurity and enterprise platforms.',
+    tags: ['Software & Cloud', 'Data & AI', 'Cyber & DevOps'],
     roleTasks: [
       'Platform Engineering Rotation',
       'Production PR & CI/CD Deployment',
-      'AWS & Databricks Certifications',
+      'Cloud, AI & Salesforce Certifications',
       'Architecture Sprint Review',
       'Principal Engineer Pairing'
     ],
@@ -1334,18 +1415,13 @@ const PROGRAMMES = [
     short: 'Risk Programme',
     long: 'Enterprise Risk Management',
     icon: 'shield-check',
-    defaultCluster: 'cy',
-    desc: 'Build deep expertise in financial risk, regulatory frameworks and compliance as a guardian of the bank’s risk appetite.',
-    tags: ['Credit Risk', 'Compliance', 'Regulatory'],
-    courses: [
-      { name: 'Basel IV & Credit Risk Modelling', basePct: 78 },
-      { name: 'Cyber Threat & Fraud Analytics', basePct: 62 },
-      { name: 'Regulatory Governance & Ethics', basePct: 26 }
-    ],
+    defaultSpec: 'risk-credit',
+    desc: 'Develop expertise in financial risk management, regulatory compliance, credit risk, market risk, operational risk and financial crime prevention.',
+    tags: ['Credit & Market Risk', 'Compliance', 'Financial Crime & AML'],
     roleTasks: [
       'Enterprise Risk Analytics Rotation',
       'Regulatory Filing Contribution',
-      'Basel IV / Risk Certifications',
+      'FRM, ICA & CAMS Certifications',
       'Risk Appetite Dashboard Review',
       'Chief Risk Officer Sponsor Brief'
     ],
@@ -1354,84 +1430,545 @@ const PROGRAMMES = [
   }
 ];
 
-const SKILLS = [
-  {
-    id: 'bb',
-    label: 'Business Banking',
-    coach: 'Work 1-on-1 with an Absa-certified career coach to map your skills journey and accelerate your development plan.',
-    items: [
-      { provider: 'AMAZON WEB SERVICES', name: 'AWS Cloud Practitioner', desc: 'Foundational cloud certification covering core AWS services, security, architecture, and pricing for financial services applications.', hours: 40, enrolled: 142, level: 'Foundational', msg: 'Opening AWS Cloud Practitioner learning portal...' },
-      { provider: 'SALESFORCE', name: 'Salesforce Administrator', desc: 'Master CRM administration, workflow automation, reporting, and data management for enterprise banking client relationship environments.', hours: 60, enrolled: 98, level: 'Intermediate', msg: 'Opening Salesforce Trailhead...' },
-      { provider: 'SALESFORCE', name: 'Agentforce Specialist', desc: 'Build and deploy AI-powered agents using Salesforce Agentforce to automate client service and personalise banking interactions at scale.', hours: 32, enrolled: 56, level: 'Advanced', msg: 'Opening Agentforce learning path...' }
-    ]
-  },
-  {
-    id: 'ppb',
-    label: 'Personal & Private Banking',
-    coach: 'Connect with a certified Absa career coach to chart your 12-Month Apply & Grow path in Personal & Private Banking.',
-    items: [
-      { provider: 'FAIS', name: 'FAIS Compliance Fundamentals', desc: 'Regulatory requirements for financial services, FICA compliance, and client suitability frameworks within private banking.', hours: 24, enrolled: 118, level: 'Foundational', msg: 'Opening FAIS compliance portal...' },
-      { provider: 'ABSA INTERNAL', name: 'Client Relationship Management', desc: 'Building and maintaining high-net-worth client relationships, needs analysis, and personalised banking solution design.', hours: 16, enrolled: 84, level: 'Intermediate', msg: 'Opening Client Relationship Management path...' },
-      { provider: 'CFP BOARD', name: 'Financial Planning Essentials', desc: 'Core financial planning principles covering investment, tax optimisation, retirement, and estate planning fundamentals.', hours: 48, enrolled: 62, level: 'Advanced', msg: 'Opening Financial Planning course...' }
-    ]
-  },
-  {
-    id: 'se',
-    label: 'Service Engineering',
-    coach: 'Book a session with a technology career coach specialising in cloud and data engineering tracks for your 18-Month milestone.',
-    items: [
-      { provider: 'DATABRICKS', name: 'Databricks Data Engineer Associate', desc: 'Build and manage data pipelines on the Databricks Lakehouse platform using Apache Spark and Delta Lake for financial analytics.', hours: 50, enrolled: 74, level: 'Intermediate', msg: 'Opening Databricks Academy...' },
-      { provider: 'GITHUB', name: 'GitHub Actions & DevOps', desc: 'Automate CI/CD pipelines, infrastructure as code, and delivery workflows for modern banking systems and microservices.', hours: 28, enrolled: 91, level: 'Intermediate', msg: 'Opening GitHub DevOps learning...' },
-      { provider: 'AMAZON WEB SERVICES', name: 'AWS Solutions Architect Associate', desc: 'Design highly available, cost-efficient, fault-tolerant systems on AWS for enterprise banking workloads and regulatory environments.', hours: 80, enrolled: 49, level: 'Advanced', msg: 'Opening AWS Solutions Architect path...' }
-    ]
-  },
-  {
-    id: 'cy',
-    label: 'Cybersecurity',
-    coach: 'Speak with a cybersecurity career coach about your 24-Month summit path to becoming an Absa security specialist.',
-    items: [
-      { provider: 'COMPTIA', name: 'CompTIA Security+', desc: 'Industry-recognised baseline security certification covering threats, vulnerabilities, and controls for financial systems.', hours: 45, enrolled: 110, level: 'Foundational', msg: 'Opening CompTIA Security+ portal...' },
-      { provider: 'ISC2', name: 'Certified in Cybersecurity (CC)', desc: 'Entry-level ISC2 certification covering security principles, incident response, access control, and network security fundamentals.', hours: 30, enrolled: 88, level: 'Foundational', msg: 'Opening ISC2 training...' },
-      { provider: 'ABSA INTERNAL', name: 'Banking Fraud & Threat Intelligence', desc: 'Absa-specific threat intelligence, fraud detection methodologies, and incident response playbooks for banking environments.', hours: 20, enrolled: 67, level: 'Intermediate', msg: 'Opening Fraud & Threat Intelligence training...' }
-    ]
-  }
-];
+/* Level weights (in Roadmap months):
+   - 2 Foundational (8) + 1 Intermediate (6) + 1 Advanced (10) = 24 months (Summit)
+   - 6 Foundational (6 * 4) = 24 months (Summit via foundationals alone)
+   - Any combination summing to >= 24 reaches the Summit (hard-capped at 24). */
+const LEVEL_MONTHS = {
+  Foundational: 4,
+  Intermediate: 6,
+  Advanced: 10
+};
 
-/* Checklist items that drive Roadmap Avatar & Footprints + Unlock Badges */
-const CHECKLIST = [
-  {
-    name: 'AWS Cloud Certification',
-    meta: 'Target: Month 6 · Required for progression to 12-Month Milestone',
-    priority: true,
-    badgeTitle: 'Cloud Pioneer',
-    badgeDesc: 'Mastered core cloud architecture for financial services',
+/* Shared Certification Catalogue (single source of truth so shared certs have identical card details everywhere) */
+const CERTS = {
+  // QLA Technology & Shared Data Certs
+  'az-900': {
+    provider: 'MICROSOFT',
+    name: 'Microsoft Azure Fundamentals (AZ-900)',
+    desc: 'Master foundational cloud concepts, core Azure workloads, security, privacy, pricing, and cloud governance for enterprise banking platforms.',
+    hours: 24, enrolled: 164,
+    badgeTitle: 'Azure Cloud Pioneer',
+    badgeDesc: 'Mastered core Microsoft Azure cloud concepts and governance',
+    badgeIcon: 'cloud'
+  },
+  'aws-dev-assoc': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Developer – Associate',
+    desc: 'Develop, deploy, and debug cloud-native banking applications and microservices using core AWS services, SDKs, and CI/CD toolchains.',
+    hours: 60, enrolled: 112,
+    badgeTitle: 'AWS Cloud Developer',
+    badgeDesc: 'Built and deployed resilient cloud-native applications on AWS',
+    badgeIcon: 'code-2'
+  },
+  'sf-pd2': {
+    provider: 'SALESFORCE',
+    name: 'Salesforce Platform Developer II',
+    desc: 'Design and implement complex data models, advanced Apex business logic, integrations, and high-performance Lightning Web Components at enterprise scale.',
+    hours: 80, enrolled: 48,
+    badgeTitle: 'Apex & LWC Architect',
+    badgeDesc: 'Engineered advanced programmatic solutions on the Salesforce platform',
+    badgeIcon: 'cpu'
+  },
+  'aws-ccp': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Cloud Practitioner',
+    desc: 'Foundational cloud certification covering AWS global infrastructure, architectural principles, shared responsibility security, and billing.',
+    hours: 30, enrolled: 178,
+    badgeTitle: 'AWS Cloud Practitioner',
+    badgeDesc: 'Validated foundational AWS cloud fluency for financial services',
     badgeIcon: 'cloud-lightning'
   },
-  {
-    name: 'Salesforce Agentforce Certification',
-    meta: 'Target: Month 12 · Highly recommended for 18-Month Milestone',
-    priority: true,
-    badgeTitle: 'AI Agent Trailblazer',
-    badgeDesc: 'Deployed autonomous client service workflows',
-    badgeIcon: 'sparkles'
+  'aws-saa': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Solutions Architect – Associate',
+    desc: 'Design resilient, high-performing, secure, and cost-optimised distributed systems on AWS aligned to the Well-Architected Framework.',
+    hours: 70, enrolled: 94,
+    badgeTitle: 'Solutions Architect',
+    badgeDesc: 'Designed fault-tolerant, secure cloud architectures on AWS',
+    badgeIcon: 'layers'
   },
-  {
-    name: 'Databricks Data Engineer Associate',
-    meta: 'Target: Month 18 · Stretch goal for 24-Month Milestone',
-    priority: false,
-    badgeTitle: 'Lakehouse Architect',
-    badgeDesc: 'Engineered scalable Spark & Delta data pipelines',
+  'aws-sap': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Solutions Architect – Professional',
+    desc: 'Architect complex, multi-account, hybrid enterprise workloads on AWS with rigorous regulatory, disaster-recovery, and migration strategies.',
+    hours: 110, enrolled: 36,
+    badgeTitle: 'Principal Cloud Architect',
+    badgeDesc: 'Mastered enterprise-grade multi-account cloud architecture on AWS',
+    badgeIcon: 'server'
+  },
+  'dp-900': {
+    provider: 'MICROSOFT',
+    name: 'Microsoft Azure Data Fundamentals (DP-900)',
+    desc: 'Explore core relational and non-relational data concepts, transactional workloads, and modern analytics pipelines on Microsoft Azure.',
+    hours: 24, enrolled: 146,
+    badgeTitle: 'Data Foundations',
+    badgeDesc: 'Established core relational and analytical data engineering fluency',
     badgeIcon: 'database'
   },
-  {
-    name: 'Absa Cyber & Leadership Capstone',
-    meta: 'Target: Month 24 · Completes 24-Month Graduate Journey',
-    priority: false,
-    badgeTitle: '24-Month Summit Leader',
-    badgeDesc: 'Completed all graduate programme milestones',
+  'aws-dea': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Data Engineer – Associate',
+    desc: 'Ingest, transform, govern, and orchestrate secure analytical data pipelines and lakehouse architectures across AWS data services.',
+    hours: 65, enrolled: 82,
+    badgeTitle: 'Lakehouse Data Engineer',
+    badgeDesc: 'Engineered scalable data ingestion and analytics pipelines on AWS',
+    badgeIcon: 'hard-drive'
+  },
+  'aws-mlea': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Machine Learning Engineer – Associate',
+    desc: 'Build, train, Operationalise (MLOps), and monitor production machine learning models and generative AI pipelines on AWS.',
+    hours: 85, enrolled: 54,
+    badgeTitle: 'AI & ML Engineer',
+    badgeDesc: 'Deployed production machine learning and AI models at scale',
+    badgeIcon: 'brain-circuit'
+  },
+  'isc2-cc': {
+    provider: 'ISC2',
+    name: 'ISC2 Certified in Cybersecurity (CC)',
+    desc: 'Entry-level cybersecurity certification covering security principles, incident response, business continuity, access controls, and network security.',
+    hours: 30, enrolled: 138,
+    badgeTitle: 'Cyber Guardian',
+    badgeDesc: 'Validated foundational security controls and incident response principles',
+    badgeIcon: 'shield'
+  },
+  'comptia-sec': {
+    provider: 'COMPTIA',
+    name: 'CompTIA Security+',
+    desc: 'Industry-recognised security benchmark covering threat mitigation, cryptography, zero-trust architecture, and enterprise security operations.',
+    hours: 50, enrolled: 116,
+    badgeTitle: 'Threat Defender',
+    badgeDesc: 'Assessed and hardened enterprise banking systems against cyber threats',
+    badgeIcon: 'shield-check'
+  },
+  'aws-sec-spec': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified Security – Specialty',
+    desc: 'Deep technical specialisation in cloud data protection, IAM governance, infrastructure hardening, threat detection, and forensic incident response.',
+    hours: 90, enrolled: 42,
+    badgeTitle: 'Cloud Security Specialist',
+    badgeDesc: 'Architected zero-trust cloud security and automated threat forensics',
+    badgeIcon: 'lock'
+  },
+  'sf-admin': {
+    provider: 'SALESFORCE',
+    name: 'Salesforce Certified Platform Administrator',
+    desc: 'Configure, secure, and automate Salesforce CRM environments, user permissions, reports, and client service workflows for banking teams.',
+    hours: 45, enrolled: 124,
+    badgeTitle: 'CRM Trailblazer',
+    badgeDesc: 'Administered and automated enterprise Salesforce CRM workflows',
+    badgeIcon: 'settings-2'
+  },
+  'sf-app-builder': {
+    provider: 'SALESFORCE',
+    name: 'Salesforce Certified Platform App Builder',
+    desc: 'Design, build, and deploy custom applications using declarative customisation, Lightning pages, and process automation on Salesforce.',
+    hours: 55, enrolled: 88,
+    badgeTitle: 'Lightning App Builder',
+    badgeDesc: 'Built declarative applications and automated business processes',
+    badgeIcon: 'blocks'
+  },
+  'sf-agentforce': {
+    provider: 'SALESFORCE',
+    name: 'Salesforce Certified Agentforce Specialist',
+    desc: 'Design, ground, and deploy autonomous AI agents with Salesforce Agentforce, Prompt Builder, and Data Cloud to elevate client experiences.',
+    hours: 40, enrolled: 76,
+    badgeTitle: 'Agentforce AI Specialist',
+    badgeDesc: 'Orchestrated autonomous AI agents on the Salesforce platform',
+    badgeIcon: 'sparkles'
+  },
+  'aws-cloudops': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified CloudOps Engineer – Associate',
+    desc: 'Deploy, manage, monitor, and automate highly available cloud operations, observability stacks, and networking across AWS environments.',
+    hours: 65, enrolled: 71,
+    badgeTitle: 'CloudOps Reliability Pro',
+    badgeDesc: 'Automated cloud operations, monitoring, and service reliability',
+    badgeIcon: 'activity'
+  },
+  'aws-devops-pro': {
+    provider: 'AMAZON WEB SERVICES',
+    name: 'AWS Certified DevOps Engineer – Professional',
+    desc: 'Implement continuous delivery pipelines, infrastructure as code, security automation, and resilient multi-region operations on AWS.',
+    hours: 105, enrolled: 39,
+    badgeTitle: 'DevSecOps Master',
+    badgeDesc: 'Engineered enterprise CI/CD automation and resilient cloud infrastructure',
+    badgeIcon: 'git-branch'
+  },
+
+  // CIB Division Certifications
+  'cfa-ifc': {
+    provider: 'CFA INSTITUTE',
+    name: 'CFA Institute Investment Foundations Certificate',
+    desc: 'Comprehensive foundation in global investment industry essentials, ethics, economics, financial statements, and institutional capital markets.',
+    hours: 60, enrolled: 152,
+    badgeTitle: 'Investment Foundations',
+    badgeDesc: 'Mastered core global investment industry and capital markets concepts',
+    badgeIcon: 'landmark'
+  },
+  'cfa-l1': {
+    provider: 'CFA INSTITUTE',
+    name: 'CFA Program Level I',
+    desc: 'Rigorous global benchmark covering ethical standards, quantitative methods, economics, financial reporting, corporate issuers, and asset classes.',
+    hours: 300, enrolled: 118,
+    badgeTitle: 'CFA Level I Scholar',
+    badgeDesc: 'Demonstrated mastery of investment tools, ethics, and asset valuation',
+    badgeIcon: 'trending-up'
+  },
+  'cfa-l2': {
+    provider: 'CFA INSTITUTE',
+    name: 'CFA Program Level II',
+    desc: 'Advanced asset valuation, deep financial statement analysis, derivatives pricing, fixed-income analytics, and portfolio application in deal contexts.',
+    hours: 320, enrolled: 64,
+    badgeTitle: 'Valuation Strategist (CFA II)',
+    badgeDesc: 'Applied advanced asset valuation and financial analysis at deal desk level',
+    badgeIcon: 'briefcase'
+  },
+  'tr-fin-mod': {
+    provider: 'ABSA ACADEMY',
+    name: 'Financial Modelling Fundamentals (Training)',
+    desc: 'Structured training on three-statement financial modelling, cash-flow forecasting, scenario sensitivity, and corporate banking credit schedules.',
+    hours: 28, enrolled: 168,
+    badgeTitle: 'Financial Modeller',
+    badgeDesc: 'Built three-statement models and cash-flow sensitivity forecasts',
+    badgeIcon: 'calculator'
+  },
+  'cfi-fmva': {
+    provider: 'CORPORATE FINANCE INSTITUTE',
+    name: 'Financial Modeling & Valuation Analyst (FMVA)',
+    desc: 'Practitioner certification in DCF valuation, M&A LBO modelling, comparable company analysis, budgeting, and executive pitchbook presentation.',
+    hours: 120, enrolled: 104,
+    badgeTitle: 'FMVA Valuation Analyst',
+    badgeDesc: 'Certified in DCF, M&A valuation, and institutional financial modelling',
+    badgeIcon: 'line-chart'
+  },
+  'tr-excel-mod': {
+    provider: 'ABSA ACADEMY',
+    name: 'Excel for Financial Modelling (Training)',
+    desc: 'Master advanced Excel formulas, dynamic arrays, Power Query automation, and audit-grade workbook structuring for investment and corporate analysis.',
+    hours: 20, enrolled: 184,
+    badgeTitle: 'Spreadsheet Architect',
+    badgeDesc: 'Automated dynamic financial models and audit-ready analytical workbooks',
+    badgeIcon: 'table-2'
+  },
+  'tr-fin-risk': {
+    provider: 'ABSA ACADEMY',
+    name: 'Financial Risk Fundamentals (Training)',
+    desc: 'Core introduction to market, credit, liquidity, and counterparty risk measurement, Value-at-Risk (VaR), and stress-testing frameworks.',
+    hours: 26, enrolled: 142,
+    badgeTitle: 'Risk Fundamentals',
+    badgeDesc: 'Established foundational proficiency in financial risk and VaR metrics',
+    badgeIcon: 'compass'
+  },
+  'frm-p1': {
+    provider: 'GARP',
+    name: 'Financial Risk Manager (FRM) Part I',
+    desc: 'Global standard assessing foundations of risk management, quantitative analysis, financial markets and products, and valuation and risk models.',
+    hours: 240, enrolled: 96,
+    badgeTitle: 'FRM Risk Quant (Part I)',
+    badgeDesc: 'Mastered quantitative risk analysis, derivatives, and valuation models',
+    badgeIcon: 'bar-chart-3'
+  },
+  'frm-p2': {
+    provider: 'GARP',
+    name: 'Financial Risk Manager (FRM) Part II',
+    desc: 'Advanced practitioner mastery of market, credit, operational, liquidity, and treasury risk management alongside Basel regulatory capital.',
+    hours: 260, enrolled: 52,
+    badgeTitle: 'Senior Risk Charter (FRM II)',
+    badgeDesc: 'Applied enterprise market, credit, operational, and Basel capital frameworks',
     badgeIcon: 'award'
+  },
+
+  // Risk Programme Certifications
+  'tr-credit-risk': {
+    provider: 'ABSA ACADEMY',
+    name: 'Credit Risk Fundamentals (Training)',
+    desc: 'Learn wholesale and retail credit underwriting, PD/LGD/EAD Basel parameters, IFRS 9 expected credit loss modelling, and covenant structuring.',
+    hours: 28, enrolled: 149,
+    badgeTitle: 'Credit Risk Analyst',
+    badgeDesc: 'Completed foundational credit underwriting and IFRS 9 risk training',
+    badgeIcon: 'file-check-2'
+  },
+  'tr-fin-mkts': {
+    provider: 'ABSA ACADEMY',
+    name: 'Financial Markets Fundamentals (Training)',
+    desc: 'Understand fixed income, FX, money markets, derivatives mechanics, yield curve construction, and trading book risk sensitivities.',
+    hours: 26, enrolled: 134,
+    badgeTitle: 'Markets Risk Navigator',
+    badgeDesc: 'Mastered trading book mechanics, FX, fixed income, and derivatives',
+    badgeIcon: 'candlestick-chart'
+  },
+  'tr-op-risk': {
+    provider: 'ABSA ACADEMY',
+    name: 'Operational Risk Fundamentals (Training)',
+    desc: 'Master Risk and Control Self-Assessments (RCSA), key risk indicators, loss-event root cause analysis, and operational resilience frameworks.',
+    hours: 24, enrolled: 128,
+    badgeTitle: 'Operational Resilience',
+    badgeDesc: 'Applied RCSA controls, key risk indicators, and operational governance',
+    badgeIcon: 'sliders-horizontal'
+  },
+  'tr-compliance': {
+    provider: 'ABSA ACADEMY',
+    name: 'Compliance Fundamentals (Training)',
+    desc: 'Core regulatory architecture across pan-African banking jurisdictions, FAIS/Twin Peaks conduct standards, governance, and compliance monitoring.',
+    hours: 22, enrolled: 162,
+    badgeTitle: 'Conduct & Compliance',
+    badgeDesc: 'Grounded in pan-African banking regulation and market conduct rules',
+    badgeIcon: 'scale'
+  },
+  'ica-cert': {
+    provider: 'INTERNATIONAL COMPLIANCE ASSOCIATION',
+    name: 'ICA Certificate in Compliance',
+    desc: 'Internationally recognised qualification in regulatory compliance principles, risk-based monitoring, corporate governance, and ethical culture.',
+    hours: 55, enrolled: 84,
+    badgeTitle: 'ICA Compliance Officer',
+    badgeDesc: 'Certified in international regulatory compliance and risk monitoring',
+    badgeIcon: 'book-check'
+  },
+  'ica-adv': {
+    provider: 'INTERNATIONAL COMPLIANCE ASSOCIATION',
+    name: 'ICA Advanced Certificate in Compliance',
+    desc: 'Advanced regulatory advisory capability covering cross-border supervision, prudential policy design, regulatory change management, and board reporting.',
+    hours: 90, enrolled: 46,
+    badgeTitle: 'Regulatory Advisor (ICA Adv)',
+    badgeDesc: 'Led cross-border regulatory policy design and supervisory compliance',
+    badgeIcon: 'gavel'
+  },
+  'tr-aml-kyc': {
+    provider: 'ABSA ACADEMY',
+    name: 'AML & KYC Fundamentals (Training)',
+    desc: 'Essential training in customer due diligence (CDD/EDD), sanctions screening, FICA/FATF standards, and suspicious transaction reporting.',
+    hours: 24, enrolled: 171,
+    badgeTitle: 'AML & KYC Defender',
+    badgeDesc: 'Executed FICA/FATF customer due diligence and sanctions screening',
+    badgeIcon: 'user-check'
+  },
+  'acams-prep': {
+    provider: 'ACAMS',
+    name: 'ACAMS CAMS Preparation',
+    desc: 'Structured preparation covering global anti-money laundering typologies, correspondent banking risks, trade-based AML, and financial crime investigations.',
+    hours: 60, enrolled: 78,
+    badgeTitle: 'Financial Crime Investigator',
+    badgeDesc: 'Prepared for advanced AML typologies and cross-border crime investigations',
+    badgeIcon: 'search-check'
+  },
+  'acams-cams': {
+    provider: 'ACAMS',
+    name: 'Certified Anti-Money Laundering Specialist (CAMS)',
+    desc: 'Gold-standard international credential for designing AML compliance programmes, leading complex financial crime investigations, and FATF alignment.',
+    hours: 100, enrolled: 44,
+    badgeTitle: 'CAMS Specialist',
+    badgeDesc: 'Earned the global gold-standard credential in Anti-Money Laundering',
+    badgeIcon: 'shield-alert'
+  },
+  'ms-pl300': {
+    provider: 'MICROSOFT',
+    name: 'Microsoft Power BI Data Analyst Associate',
+    desc: 'Model, DAX-engineer, and visualise enterprise risk and portfolio data using Microsoft Power BI to drive executive risk committee decisions.',
+    hours: 50, enrolled: 108,
+    badgeTitle: 'Risk BI Storyteller',
+    badgeDesc: 'Built executive Power BI risk models and interactive portfolio dashboards',
+    badgeIcon: 'pie-chart'
   }
-];
+};
+
+/* Programme → Specialisation → Certifications hierarchy (per SkillsQuest.md) */
+const SPECIALISATIONS = {
+  qla: [
+    {
+      id: 'qla-swe',
+      label: 'Software Engineering',
+      icon: 'code-2',
+      coach: 'Book a 1-on-1 session with a QLA software engineering coach to plan your full-stack and enterprise platform certification pathway.',
+      certs: [
+        { certId: 'az-900',        level: 'Foundational' },
+        { certId: 'aws-dev-assoc', level: 'Intermediate' },
+        { certId: 'sf-pd2',        level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'qla-cloud',
+      label: 'Cloud Engineering',
+      icon: 'cloud',
+      coach: 'Connect with an Absa Principal Cloud Architect coach to map your AWS Solutions Architecture progression.',
+      certs: [
+        { certId: 'aws-ccp', level: 'Foundational' },
+        { certId: 'aws-saa', level: 'Intermediate' },
+        { certId: 'aws-sap', level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'qla-data',
+      label: 'Data & AI',
+      icon: 'brain-circuit',
+      coach: 'Work with a Data & AI career coach to accelerate your data engineering and machine learning certification milestones.',
+      certs: [
+        { certId: 'dp-900',   level: 'Foundational' },
+        { certId: 'aws-dea',  level: 'Intermediate' },
+        { certId: 'aws-mlea', level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'qla-cyber',
+      label: 'Cybersecurity',
+      icon: 'shield-check',
+      coach: 'Speak with an Absa Cybersecurity coach about progressing from foundational security controls to cloud security specialty.',
+      certs: [
+        { certId: 'isc2-cc',      level: 'Foundational' },
+        { certId: 'comptia-sec',  level: 'Intermediate' },
+        { certId: 'aws-sec-spec', level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'qla-sf',
+      label: 'Salesforce & CRM',
+      icon: 'sparkles',
+      coach: 'Partner with a Salesforce practice coach to master CRM administration, declarative app building, and autonomous Agentforce AI.',
+      certs: [
+        { certId: 'sf-admin',       level: 'Foundational' },
+        { certId: 'sf-app-builder', level: 'Intermediate' },
+        { certId: 'sf-agentforce',  level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'qla-devops',
+      label: 'DevOps & Infrastructure',
+      icon: 'git-branch',
+      coach: 'Meet with a Platform & Reliability coach to chart your CloudOps and DevOps Professional certification roadmap.',
+      certs: [
+        { certId: 'az-900',         level: 'Foundational' },
+        { certId: 'aws-cloudops',   level: 'Intermediate' },
+        { certId: 'aws-devops-pro', level: 'Advanced' }
+      ]
+    }
+  ],
+  cib: [
+    {
+      id: 'cib-ib',
+      label: 'Investment Banking',
+      icon: 'landmark',
+      coach: 'Work 1-on-1 with a CIB Investment Banking coach to plan your CFA study leave and deal-desk readiness milestones.',
+      certs: [
+        { certId: 'cfa-ifc', level: 'Foundational' },
+        { certId: 'cfa-l1',  level: 'Intermediate' },
+        { certId: 'cfa-l2',  level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'cib-cf',
+      label: 'Corporate Finance',
+      icon: 'briefcase',
+      coach: 'Connect with a Corporate Finance mentor to sharpen your valuation, three-statement modelling, and advisory skills.',
+      certs: [
+        { certId: 'tr-fin-mod', level: 'Foundational' },
+        { certId: 'cfi-fmva',   level: 'Intermediate' },
+        { certId: 'cfa-l1',     level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'cib-cm',
+      label: 'Capital Markets',
+      icon: 'trending-up',
+      coach: 'Book a coaching session with a Global Markets specialist to map your fixed income, equities, and CFA progression.',
+      certs: [
+        { certId: 'cfa-ifc', level: 'Foundational' },
+        { certId: 'cfa-l1',  level: 'Intermediate' },
+        { certId: 'cfa-l2',  level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'cib-fma',
+      label: 'Financial Modelling & Analytics',
+      icon: 'line-chart',
+      coach: 'Partner with a CIB Financial Modelling coach to master dynamic deal models, FMVA valuation, and quantitative analysis.',
+      certs: [
+        { certId: 'tr-excel-mod', level: 'Foundational' },
+        { certId: 'cfi-fmva',     level: 'Intermediate' },
+        { certId: 'cfa-l1',       level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'cib-rqa',
+      label: 'Risk & Quantitative Analysis',
+      icon: 'bar-chart-3',
+      coach: 'Speak with a CIB Quantitative Risk coach to structure your GARP FRM Part I and Part II exam preparation.',
+      certs: [
+        { certId: 'tr-fin-risk', level: 'Foundational' },
+        { certId: 'frm-p1',      level: 'Intermediate' },
+        { certId: 'frm-p2',      level: 'Advanced' }
+      ]
+    }
+  ],
+  risk: [
+    {
+      id: 'risk-credit',
+      label: 'Credit Risk',
+      icon: 'file-check-2',
+      coach: 'Work with a Senior Credit Risk coach to build your wholesale/retail underwriting foundation and FRM charter pathway.',
+      certs: [
+        { certId: 'tr-credit-risk', level: 'Foundational' },
+        { certId: 'frm-p1',         level: 'Intermediate' },
+        { certId: 'frm-p2',         level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'risk-market',
+      label: 'Market Risk',
+      icon: 'candlestick-chart',
+      coach: 'Connect with a Market & Traded Risk coach to master trading-book sensitivities, VaR modelling, and FRM certification.',
+      certs: [
+        { certId: 'tr-fin-mkts', level: 'Foundational' },
+        { certId: 'frm-p1',      level: 'Intermediate' },
+        { certId: 'frm-p2',      level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'risk-op',
+      label: 'Operational Risk',
+      icon: 'sliders-horizontal',
+      coach: 'Book a session with an Enterprise Operational Risk coach to deepen your RCSA, operational resilience, and FRM capabilities.',
+      certs: [
+        { certId: 'tr-op-risk', level: 'Foundational' },
+        { certId: 'frm-p1',     level: 'Intermediate' },
+        { certId: 'frm-p2',     level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'risk-comp',
+      label: 'Regulatory Compliance',
+      icon: 'scale',
+      coach: 'Partner with a Group Compliance coach to progress through your ICA Compliance certifications and regulatory advisory pathway.',
+      certs: [
+        { certId: 'tr-compliance', level: 'Foundational' },
+        { certId: 'ica-cert',      level: 'Intermediate' },
+        { certId: 'ica-adv',       level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'risk-fincrime',
+      label: 'Financial Crime & AML',
+      icon: 'shield-alert',
+      coach: 'Speak with a Financial Crime Prevention coach to prepare for your ACAMS CAMS specialist credential.',
+      certs: [
+        { certId: 'tr-aml-kyc', level: 'Foundational' },
+        { certId: 'acams-prep', level: 'Intermediate' },
+        { certId: 'acams-cams', level: 'Advanced' }
+      ]
+    },
+    {
+      id: 'risk-analytics',
+      label: 'Risk Analytics',
+      icon: 'pie-chart',
+      coach: 'Work with a Risk Data & Analytics coach to combine Azure data foundations, Power BI storytelling, and FRM quantitative modelling.',
+      certs: [
+        { certId: 'dp-900',   level: 'Foundational' },
+        { certId: 'ms-pl300', level: 'Intermediate' },
+        { certId: 'frm-p1',   level: 'Advanced' }
+      ]
+    }
+  ]
+};
 
 const EVENTS = [
   {
@@ -1573,10 +2110,10 @@ const EXPERIENCES_DATA = [
 const state = {
   page: 'landing',
   prog: null,              // Once selected, locked for the session
-  cluster: 'bb',
-  checklist: [false, false, false, false],
-  month: 5.8,              // Starts right at the 6-Month pin (matches Roadmap Page.png)
-  lastUnlockedBadge: -1,
+  spec: 'cib-ib',          // Active specialisation tab id
+  checklist: [],           // Dynamic array of { certId, specId, specLabel, level, done }
+  month: 0,                // Starts at Month 0 (Start pin) and advances solely via completed certifications (capped at 24)
+  lastUnlockedBadge: null, // certId of most recently unlocked badge
   roleDone: [true, false, false, false, false],
   rsvp: [],
   voiceIdx: 0
@@ -1724,6 +2261,7 @@ function selectProg(id, opts = {}) {
   if (state.prog) return; // Locked once chosen
   const chosen = PROGRAMMES.find(x => x.id === id) || PROGRAMMES[0];
   state.prog = chosen;
+  state.spec = chosen.defaultSpec;
 
   // Hide 'Home' navigation item permanently from navbar
   const navHome = $('#nav-home');
@@ -1739,7 +2277,10 @@ function selectProg(id, opts = {}) {
   const roleTag = $('#role-focus-tag');
   if (roleTag) roleTag.textContent = `${chosen.id.toUpperCase()} Focus`;
 
+  renderSkillsQuest();
+  renderRoadmapCards();
   renderInsideRoleTasks();
+  SEARCH_IDX = buildSearchIndex();
   closeAll();
   if (!opts.silent) {
     toast(`Programme selected: ${chosen.short}. Welcome to your Graduate Journey!`);
@@ -1837,13 +2378,14 @@ function pctCoord(x, y, v) {
   return { l: (x - v.x) / v.w * 100, t: (y - v.y) / v.h * 100 };
 }
 
-/* Note: Clamped to a minimum of 6 so the demo begins at the Month 6 milestone (matches Roadmap Page.png) */
+/* Starts at Month 0 and is hard-capped at Month 24 (the Summit) */
 function displayMonth() {
-  return Math.max(6, Math.min(24, Math.round(state.month)));
+  return Math.max(0, Math.min(24, Math.round(state.month)));
 }
 
 function currentPhase() {
-  return MILESTONES.find(x => x.m >= Math.round(state.month) && x.m > 0) || MILESTONES[MILESTONES.length - 1];
+  const m = displayMonth();
+  return MILESTONES.find(x => x.m >= m) || MILESTONES[MILESTONES.length - 1];
 }
 
 /* Single source of truth for milestone stage status across mobile stepper, pins, and drawer */
@@ -1887,8 +2429,8 @@ function renderMobileRoadmap() {
           <p class="text-sm text-enrich/80">${esc(sub)}</p>
           ${st === 'current'
             ? `<p class="mt-1.5 text-sm leading-relaxed text-muted">${esc(ms.desc)}</p>
-               <button type="button" onclick="handlePinClick(${ms.m})" class="btn-primary mt-3 min-h-11"><span>View stage skills</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>`
-            : `<button type="button" onclick="handlePinClick(${ms.m})" class="link mt-1 min-h-11" aria-label="View ${esc(ms.clusterName)} skills for ${esc(title)}"><span>View skills</span><i data-lucide="chevron-right" aria-hidden="true" style="width:14px;height:14px"></i></button>`}
+               <button type="button" onclick="handlePinClick(${ms.m})" class="btn-primary mt-3 min-h-11"><span>Open Skills Quest</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>`
+            : `<button type="button" onclick="handlePinClick(${ms.m})" class="link mt-1 min-h-11" aria-label="Open Skills Quest for ${esc(title)}"><span>Open Skills Quest</span><i data-lucide="chevron-right" aria-hidden="true" style="width:14px;height:14px"></i></button>`}
         </div>
       </li>`;
   }).join('');
@@ -1917,7 +2459,17 @@ function updateMap(animate) {
   $('#focus-month').textContent = `Month ${displayMonth()} of 24`;
   $('#focus-title').textContent = ph.m === 24 && state.month >= 24 ? 'Programme Complete!' : (ph.sub2 ? `${ph.sub} ${ph.sub2}` : ph.sub);
   $('#focus-desc').textContent = ph.desc;
-  $('#cl-roadmap-pill').innerHTML = `<i data-lucide="footprints" aria-hidden="true" class="ic-sm"></i><span class="truncate">Roadmap Position: Month ${displayMonth()} of 24</span>`;
+  const focusIcon = $('#focus-icon');
+  if (focusIcon) focusIcon.setAttribute('data-lucide', ph.icon || 'rocket');
+  const pill = $('#cl-roadmap-pill');
+  if (pill) {
+    const m = displayMonth();
+    const doneCnt = state.checklist.filter(x => x && x.done).length;
+    const pillLabel = m >= 24
+      ? `Summit Reached · Month 24 of 24 (${doneCnt} cert${doneCnt === 1 ? '' : 's'})`
+      : `Roadmap Position: Month ${m} of 24`;
+    pill.innerHTML = `<i data-lucide="footprints" aria-hidden="true" class="ic-sm"></i><span class="truncate">${esc(pillLabel)}</span>`;
+  }
 
   const host = $('#map-dash');
   if (!host || !host.querySelector('svg')) {
@@ -1953,7 +2505,7 @@ function updateMap(animate) {
   host.querySelector('.av-move').style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${sa.toFixed(3)})`;
   host.querySelector('.av-flip').setAttribute('transform', dirX < 0 ? 'scale(-1,1)' : '');
 
-  /* 3. Render Milestone Pins (Clicking a pin navigates to Skills Quest for that stage!) */
+  /* 3. Render Milestone Pins (Clicking a pin opens Skills Quest) */
   host.querySelector('.pin-layer').innerHTML = MILESTONES.map(ms => {
     const mp = pt(ms.f * TRAIL_LEN);
     const c = pctCoord(mp.x, mp.y, v);
@@ -1982,8 +2534,8 @@ function updateMap(animate) {
       <button type="button" class="pin group absolute z-10 cursor-pointer focus-visible:outline-none"
         style="left:${c.l}%;top:${c.t}%"
         onclick="handlePinClick(${ms.m})"
-        title="Click to open ${esc(ms.clusterName)} in Skills Quest"
-        aria-label="${esc(ms.title)} (${esc(ms.sub)}) — Open ${esc(ms.clusterName)} in Skills Quest">
+        title="Click to open Skills Quest"
+        aria-label="${esc(ms.title)} (${esc(ms.sub)}) — Open Skills Quest">
         <span class="relative block pb-2">
           ${flag}
           ${activePulse}
@@ -2003,13 +2555,10 @@ function updateMap(animate) {
   icons(host);
 }
 
-/* Clicking a pin navigates directly to the corresponding Skills Quest cluster */
-function handlePinClick(monthVal) {
-  const ms = MILESTONES.find(x => x.m === monthVal) || MILESTONES[1];
-  state.cluster = ms.cluster;
+/* Clicking a pin opens Skills Quest as normal (without forcing a specific specialisation) */
+function handlePinClick() {
   renderSkillsQuest();
   nav('skills');
-  toast(`${ms.title === 'Start' ? 'Month 0' : ms.title}: Showing ${ms.clusterName} skills`);
 }
 
 /* ═══════════════════════════ COMPACT POP-DRAWER: FULL PROGRAMME ROADMAP ═══════════════════════════ */
@@ -2021,7 +2570,7 @@ function openRoadmapDrawer() {
     <div>
       <h2 id="dr-title" class="text-2xl font-bold text-inspire">Your 24-Month Journey</h2>
       <p class="mt-1 text-sm text-muted">
-        Each milestone marks a 6-month stage in your graduate development. Click any stage to view its certifications in Skills Quest.
+        Each milestone marks a 6-month stage in your graduate development. Complete certifications in Skills Quest to advance your avatar up the mountain.
       </p>
       <div class="mt-4 flex items-center justify-between rounded-xl bg-blush px-4 py-3 text-xs font-semibold text-hope">
         <span class="flex items-center gap-2"><i data-lucide="footprints" aria-hidden="true" class="ic-sm"></i>Current Avatar Position</span>
@@ -2048,7 +2597,7 @@ function openRoadmapDrawer() {
               <h3 class="h3-item mt-1">${esc(sub)}</h3>
               <p class="mt-1 text-xs leading-relaxed text-muted">${esc(ms.desc)}</p>
               <button type="button" onclick="handlePinClick(${ms.m})" class="link mt-2">
-                <span>Open ${esc(ms.clusterName)} Skills</span>
+                <span>Open Skills Quest</span>
                 <i data-lucide="arrow-right" aria-hidden="true" class="ic-sm"></i>
               </button>
             </li>`;
@@ -2060,28 +2609,59 @@ function openRoadmapDrawer() {
 }
 
 /* ═══════════════════════════ ROADMAP COURSES & EVENTS ═══════════════════════════ */
+/* Computes specialisation progress from Skills Quest checklist (shared certs count across all specialisations that include them)
+   and returns the top 3 most active specialisations first. */
 function getCourseProgress() {
-  const checkedCount = state.checklist.filter(Boolean).length;
-  const activeProg = state.prog || PROGRAMMES[0];
-  const increments = [5, 10, 18];
-  return activeProg.courses.map((c, idx) => ({
-    name: c.name,
-    pct: Math.min(100, c.basePct + checkedCount * (increments[idx] || 8))
-  }));
+  const specs = currentSpecs();
+  const scored = specs.map((sp, idx) => {
+    const total = sp.certs.length;
+    let doneCount = 0;
+    let startedCount = 0;
+    sp.certs.forEach(entry => {
+      const cl = state.checklist.find(x => x.certId === entry.certId);
+      if (cl) {
+        if (cl.done) doneCount++;
+        else startedCount++;
+      }
+    });
+    const pct = Math.round((doneCount / total) * 100);
+    return {
+      id: sp.id,
+      name: sp.label,
+      doneCount,
+      startedCount,
+      total,
+      pct,
+      idx
+    };
+  });
+
+  scored.sort((a, b) => (b.doneCount - a.doneCount) || (b.startedCount - a.startedCount) || (a.idx - b.idx));
+  return scored.slice(0, 3);
 }
 
 function renderRoadmapCards() {
   const courses = getCourseProgress();
-  $('#dash-courses').innerHTML = courses.map(c => `
-    <div class="min-w-0">
-      <div class="flex items-center justify-between gap-3">
-        <span class="truncate text-sm font-semibold text-enrich">${esc(c.name)}</span>
-        <b class="text-sm font-bold text-inspire tabular-nums">${c.pct}%</b>
-      </div>
-      <div class="bar-track mt-2" role="progressbar" aria-label="${esc(c.name)} progress" aria-valuenow="${c.pct}" aria-valuemin="0" aria-valuemax="100">
-        <div class="bar-fill course-bar" data-w="${c.pct}" style="width:${c.pct}%"></div>
-      </div>
-    </div>`).join('');
+  $('#dash-courses').innerHTML = courses.map(c => {
+    const meta = c.doneCount === c.total
+      ? `${c.total}/${c.total} completed`
+      : c.startedCount > 0
+      ? `${c.doneCount}/${c.total} completed · ${c.startedCount} in progress`
+      : `${c.doneCount}/${c.total} completed`;
+    return `
+      <button type="button" onclick="selectSpecialisation('${c.id}');nav('skills')" class="group min-w-0 w-full text-left cursor-pointer focus-visible:outline-none">
+        <div class="flex items-center justify-between gap-3">
+          <span class="truncate text-sm font-semibold text-enrich group-hover:text-passion transition">${esc(c.name)}</span>
+          <span class="flex items-center gap-2 shrink-0">
+            <span class="text-xs text-muted">${esc(meta)}</span>
+            <b class="text-sm font-bold text-inspire tabular-nums">${c.pct}%</b>
+          </span>
+        </div>
+        <div class="bar-track mt-2" role="progressbar" aria-label="${esc(c.name)} progress" aria-valuenow="${c.pct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="bar-fill course-bar" data-w="${c.pct}" style="width:${c.pct}%"></div>
+        </div>
+      </button>`;
+  }).join('');
 
   $('#dash-events').innerHTML = EVENTS.map((e, i) => `
     <li>
@@ -2199,29 +2779,47 @@ const LEVEL_BADGE_CLS = {
   Advanced:     'bg-inspire text-white'
 };
 
-const CLUSTER_ICONS = {
-  bb:  'briefcase',
-  ppb: 'landmark',
-  se:  'cpu',
-  cy:  'shield-check'
-};
+function currentSpecs() {
+  const prog = state.prog || PROGRAMMES[0];
+  return SPECIALISATIONS[prog.id] || SPECIALISATIONS.cib;
+}
+
+function earnedMonthsTotal() {
+  return state.checklist.reduce((sum, item) => sum + (item.done ? (LEVEL_MONTHS[item.level] || 4) : 0), 0);
+}
+
+function recalcMonth() {
+  state.month = Math.min(24, earnedMonthsTotal());
+}
 
 function renderSkillsQuest() {
-  const clusterObj = SKILLS.find(x => x.id === state.cluster) || SKILLS[0];
+  const prog = state.prog || PROGRAMMES[0];
+  const specs = currentSpecs();
+  let specObj = specs.find(x => x.id === state.spec);
+  if (!specObj) {
+    specObj = specs[0];
+    state.spec = specObj.id;
+  }
+
+  /* Update Programme Header Chip & Subtitle */
+  const progChip = $('#sq-prog-chip');
+  if (progChip) progChip.textContent = `${prog.short} · ${specs.length} Specialisations`;
+  const sqSub = $('#sq-sub');
+  if (sqSub) sqSub.textContent = `Select a ${prog.short} specialisation below to explore its certifications and track your progress.`;
 
   /* Render Mobile Dropdown Selector (< md) */
   const ddLabel = $('#sq-dd-label');
-  if (ddLabel) ddLabel.textContent = clusterObj.label;
+  if (ddLabel) ddLabel.textContent = specObj.label;
   const ddIcon = $('#sq-dd-icon');
-  if (ddIcon) ddIcon.setAttribute('data-lucide', CLUSTER_ICONS[clusterObj.id] || 'layers');
+  if (ddIcon) ddIcon.setAttribute('data-lucide', specObj.icon || 'layers');
   const ddMenu = $('#sq-dd-menu');
   if (ddMenu) {
-    ddMenu.innerHTML = SKILLS.map(c => {
-      const active = c.id === state.cluster;
-      const ic = CLUSTER_ICONS[c.id] || 'layers';
+    ddMenu.innerHTML = specs.map(c => {
+      const active = c.id === state.spec;
+      const ic = c.icon || 'layers';
       return `
         <button type="button" role="option" aria-selected="${active}"
-          onclick="selectSkillCluster('${c.id}')"
+          onclick="selectSpecialisation('${c.id}')"
           class="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition cursor-pointer ${active ? 'bg-blush text-passion' : 'text-enrich hover:bg-blush/40'}">
           <span class="flex items-center gap-3 min-w-0">
             <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg ${active ? 'bg-passion text-white' : 'bg-canvas text-muted'}">
@@ -2229,21 +2827,21 @@ function renderSkillsQuest() {
             </span>
             <span class="truncate">${esc(c.label)}</span>
           </span>
-          ${active ? '<i data-lucide="check" aria-hidden="true" class="text-passion ic-sm shrink-0"></i>' : `<span class="text-xs font-medium text-muted shrink-0">${c.items.length} courses</span>`}
+          ${active ? '<i data-lucide="check" aria-hidden="true" class="text-passion ic-sm shrink-0"></i>' : `<span class="text-xs font-medium text-muted shrink-0">${c.certs.length} certs</span>`}
         </button>`;
     }).join('');
   }
 
-  /* Render 4 Cluster Tabs with full WAI-ARIA tablist semantics (>= md) */
-  $('#sq-tabs').innerHTML = SKILLS.map(c => {
-    const active = c.id === state.cluster;
+  /* Render Specialisation Tabs with full WAI-ARIA tablist semantics (>= md) */
+  $('#sq-tabs').innerHTML = specs.map(c => {
+    const active = c.id === state.spec;
     return `
       <button type="button" role="tab"
         id="sq-tab-${c.id}"
         aria-selected="${active}"
         aria-controls="sq-grid"
         tabindex="${active ? '0' : '-1'}"
-        onclick="selectSkillCluster('${c.id}')"
+        onclick="selectSpecialisation('${c.id}')"
         onkeydown="handleSkillTabKey(event, '${c.id}')"
         class="min-h-11 shrink-0 snap-start whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion ${active ? 'bg-passion text-white' : 'text-enrich/80 hover:text-passion'}">
         ${esc(c.label)}
@@ -2251,38 +2849,63 @@ function renderSkillsQuest() {
   }).join('');
 
   const grid = $('#sq-grid');
-  if (grid) grid.setAttribute('aria-labelledby', `sq-tab-${state.cluster}`);
+  if (grid) grid.setAttribute('aria-labelledby', `sq-tab-${state.spec}`);
 
-  /* Render 3 Skill Cards for Active Cluster */
-  $('#sq-coach-desc').textContent = clusterObj.coach;
+  /* Render 3 Certification Cards for Active Specialisation */
+  $('#sq-coach-desc').textContent = specObj.coach;
 
-  grid.innerHTML = clusterObj.items.map(s => `
-    <article class="card card-hover flex flex-col overflow-hidden">
-      <div class="h-1.5 bg-passion"></div>
-      <div class="flex flex-1 flex-col p-5 md:p-6">
-        <p class="caption text-muted">${esc(s.provider)}</p>
-        <h3 class="h3-item mt-1">${esc(s.name)}</h3>
-        <p class="mt-2.5 flex-1 text-sm leading-relaxed text-enrich/80">${esc(s.desc)}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted">
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" aria-hidden="true" class="ic-sm"></i>${s.hours} hours</span>
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="users" aria-hidden="true" class="ic-sm"></i>${s.enrolled} enrolled</span>
+  grid.innerHTML = specObj.certs.map(entry => {
+    const s = CERTS[entry.certId];
+    if (!s) return '';
+    const level = entry.level;
+    const clItem = state.checklist.find(x => x.certId === entry.certId);
+
+    let ctaHtml = '';
+    if (!clItem) {
+      ctaHtml = `
+        <button type="button" onclick="startCert('${entry.certId}', '${specObj.id}')" class="btn-primary btn-sm">
+          <i data-lucide="external-link" aria-hidden="true" class="ic-sm"></i>
+          <span>Start</span>
+        </button>`;
+    } else if (clItem.done) {
+      ctaHtml = `
+        <button type="button" onclick="focusChecklistRow('${entry.certId}')" class="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-success-bg px-3.5 py-1.5 text-xs font-bold text-success transition hover:opacity-90 cursor-pointer">
+          <i data-lucide="check-circle-2" aria-hidden="true" class="ic-sm"></i>
+          <span>Completed</span>
+        </button>`;
+    } else {
+      ctaHtml = `
+        <button type="button" onclick="focusChecklistRow('${entry.certId}')" class="btn-secondary btn-sm">
+          <i data-lucide="check" aria-hidden="true" class="ic-sm"></i>
+          <span>In Checklist</span>
+        </button>`;
+    }
+
+    return `
+      <article class="card card-hover flex flex-col overflow-hidden">
+        <div class="h-1.5 bg-passion"></div>
+        <div class="flex flex-1 flex-col p-5 md:p-6">
+          <p class="caption text-muted">${esc(s.provider)}</p>
+          <h3 class="h3-item mt-1">${esc(s.name)}</h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-enrich/80">${esc(s.desc)}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" aria-hidden="true" class="ic-sm"></i>${s.hours} hours</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="users" aria-hidden="true" class="ic-sm"></i>${s.enrolled} enrolled</span>
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
+            <span class="rounded-full px-3 py-1 text-xs font-semibold ${LEVEL_BADGE_CLS[level]}">${esc(level)}</span>
+            ${ctaHtml}
+          </div>
         </div>
-        <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
-          <span class="rounded-full px-3 py-1 text-xs font-semibold ${LEVEL_BADGE_CLS[s.level]}">${s.level}</span>
-          <button type="button" onclick="toast('${esc(s.msg)}')" class="btn-primary btn-sm">
-            <i data-lucide="external-link" aria-hidden="true" class="ic-sm"></i>
-            <span>Start</span>
-          </button>
-        </div>
-      </div>
-    </article>`).join('');
+      </article>`;
+  }).join('');
 
   renderChecklistAndBadges();
   icons($('#page-skills'));
 }
 
-function selectSkillCluster(id, focusTab = false) {
-  state.cluster = id;
+function selectSpecialisation(id, focusTab = false) {
+  state.spec = id;
   hideMenus();
   renderSkillsQuest();
   const activeBtn = document.getElementById(`sq-tab-${id}`);
@@ -2292,70 +2915,170 @@ function selectSkillCluster(id, focusTab = false) {
   }
 }
 
+/* Alias for backwards compatibility */
+const selectSkillCluster = selectSpecialisation;
+
 function handleSkillTabKey(e, curId) {
   const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
   if (!keys.includes(e.key)) return;
   e.preventDefault();
-  const idx = SKILLS.findIndex(x => x.id === curId);
+  const specs = currentSpecs();
+  const idx = specs.findIndex(x => x.id === curId);
   let nextIdx = idx;
-  if (e.key === 'ArrowRight') nextIdx = (idx + 1) % SKILLS.length;
-  else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + SKILLS.length) % SKILLS.length;
+  if (e.key === 'ArrowRight') nextIdx = (idx + 1) % specs.length;
+  else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + specs.length) % specs.length;
   else if (e.key === 'Home') nextIdx = 0;
-  else if (e.key === 'End') nextIdx = SKILLS.length - 1;
-  selectSkillCluster(SKILLS[nextIdx].id, true);
+  else if (e.key === 'End') nextIdx = specs.length - 1;
+  selectSpecialisation(specs[nextIdx].id, true);
+}
+
+/* Dynamically add a certification to My Certification Checklist when the graduate clicks Start */
+function startCert(certId, specId, opts = {}) {
+  const specs = currentSpecs();
+  const specObj = specs.find(x => x.id === specId) || specs.find(x => x.id === state.spec) || specs[0];
+  const entry = (specObj.certs || []).find(x => x.certId === certId) || { certId, level: 'Foundational' };
+  const cert = CERTS[certId];
+  if (!cert) return;
+
+  const existing = state.checklist.find(x => x.certId === certId);
+  if (existing) {
+    if (!opts.silent) focusChecklistRow(certId);
+    return;
+  }
+
+  state.checklist.push({
+    certId,
+    specId: specObj.id,
+    specLabel: specObj.label,
+    level: entry.level,
+    done: Boolean(opts.done)
+  });
+
+  if (opts.done) {
+    state.lastUnlockedBadge = certId;
+    recalcMonth();
+  }
+
+  renderSkillsQuest();
+  renderRoadmapCards();
+  updateMap(Boolean(opts.done));
+
+  if (!opts.silent) {
+    toast(`Opening ${cert.name} learning portal...`);
+  }
+}
+
+function removeCert(certId) {
+  const idx = state.checklist.findIndex(x => x.certId === certId);
+  if (idx === -1) return;
+  const cert = CERTS[certId];
+  state.checklist.splice(idx, 1);
+  if (state.lastUnlockedBadge === certId) state.lastUnlockedBadge = null;
+  recalcMonth();
+  renderSkillsQuest();
+  renderRoadmapCards();
+  updateMap(true);
+  if (cert) toast(`Removed "${cert.name}" from your checklist.`);
+}
+
+function focusChecklistRow(certId) {
+  const row = document.getElementById(`cl-row-${certId}`);
+  if (row) {
+    row.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    row.classList.add('bg-blush/60', 'ring-2', 'ring-passion/40');
+    setTimeout(() => row.classList.remove('bg-blush/60', 'ring-2', 'ring-passion/40'), 1400);
+  }
 }
 
 function renderChecklistAndBadges() {
-  const doneCount = state.checklist.filter(Boolean).length;
-  const total = CHECKLIST.length;
-  const pct = Math.round((doneCount / total) * 100);
+  const doneCount = state.checklist.filter(x => x.done).length;
+  const total = state.checklist.length;
+  const curMonth = displayMonth();
+  const roadmapPct = Math.round((curMonth / 24) * 100);
 
-  $('#cl-stat').textContent = `${doneCount} / ${total} complete`;
-  $('#cl-fill').style.width = pct + '%';
+  $('#cl-stat').textContent = total === 0
+    ? '0 certifications added'
+    : `${doneCount} / ${total} complete · ${curMonth} / 24 months`;
+  $('#cl-fill').style.width = roadmapPct + '%';
   const pb = $('#cl-progressbar');
-  if (pb) pb.setAttribute('aria-valuenow', String(pct));
+  if (pb) pb.setAttribute('aria-valuenow', String(roadmapPct));
+
+  const pill = $('#cl-roadmap-pill');
+  if (pill) {
+    const pillLabel = curMonth >= 24
+      ? `Summit Reached · Month 24 of 24 (${doneCount} cert${doneCount === 1 ? '' : 's'})`
+      : `Roadmap Position: Month ${curMonth} of 24`;
+    pill.innerHTML = `<i data-lucide="footprints" aria-hidden="true" class="ic-sm"></i><span class="truncate">${esc(pillLabel)}</span>`;
+  }
+
+  /* Empty State vs Dynamic Checklist Rows */
+  if (total === 0) {
+    $('#cl-rows').innerHTML = `
+      <div class="px-4 py-8 text-center">
+        <div class="mx-auto grid h-11 w-11 place-items-center rounded-full bg-blush text-passion">
+          <i data-lucide="list-checks" aria-hidden="true" class="ic-md"></i>
+        </div>
+        <p class="mt-3 text-sm font-bold text-enrich">Your certification checklist is empty</p>
+        <p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-muted">
+          Click <strong>Start</strong> on any certification card above to add it to your checklist. Completing certifications unlocks badges and moves your avatar up the 24-month Roadmap.
+        </p>
+      </div>`;
+    $('#badges-grid').innerHTML = `
+      <div class="col-span-full rounded-xl border border-dashed border-line bg-white/60 px-4 py-5 text-center text-xs text-muted">
+        Start a certification above to see its unlockable skill badge here.
+      </div>`;
+    icons($('#page-skills'));
+    return;
+  }
 
   /* Render Checklist Rows using real <label><input type="checkbox"> for accessibility */
-  $('#cl-rows').innerHTML = CHECKLIST.map((item, idx) => {
-    const done = state.checklist[idx];
+  $('#cl-rows').innerHTML = state.checklist.map(item => {
+    const cert = CERTS[item.certId];
+    if (!cert) return '';
+    const done = item.done;
     return `
-      <label class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-xl px-3 sm:px-4 py-3.5 transition hover:bg-blush/35 cursor-pointer min-w-0">
-        <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
-          <input type="checkbox" class="sr-only peer" ${done ? 'checked' : ''} onchange="toggleChecklistItem(${idx})">
+      <div id="cl-row-${item.certId}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-xl px-3 sm:px-4 py-3.5 transition hover:bg-blush/35 min-w-0">
+        <label class="flex flex-1 items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 cursor-pointer">
+          <input type="checkbox" class="sr-only peer" ${done ? 'checked' : ''} onchange="toggleChecklistItem('${item.certId}')">
           <span class="mt-0.5 sm:mt-0 grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition peer-focus-visible:ring-4 peer-focus-visible:ring-passion/30 ${done ? 'border-passion bg-passion text-white' : 'border-muted/50 bg-white'}">
             ${done ? '<i data-lucide="check" aria-hidden="true" style="width:13px;height:13px;stroke-width:3.5"></i>' : ''}
           </span>
           <div class="min-w-0 flex-1">
-            <div class="h3-item break-words ${done ? 'line-through opacity-60' : ''}">${esc(item.name)}</div>
-            <div class="text-xs text-muted mt-0.5 break-words">${esc(item.meta)}</div>
+            <div class="h3-item break-words ${done ? 'line-through opacity-60' : ''}">${esc(cert.name)}</div>
+            <div class="text-xs text-muted mt-0.5 break-words">${esc(item.specLabel)} · ${esc(cert.provider)}</div>
           </div>
-        </div>
+        </label>
         <div class="flex flex-wrap items-center gap-2 pl-8 sm:pl-0 sm:shrink-0">
-          ${done ? `<span class="inline-flex items-center gap-1 rounded-full bg-success-bg px-2.5 py-0.5 text-xs font-semibold text-success"><i data-lucide="award" aria-hidden="true" class="ic-sm"></i>${esc(item.badgeTitle)}</span>` : ''}
-          ${item.priority ? '<span class="chip">Priority</span>' : ''}
+          ${done ? `<span class="inline-flex items-center gap-1 rounded-full bg-success-bg px-2.5 py-0.5 text-xs font-semibold text-success"><i data-lucide="award" aria-hidden="true" class="ic-sm"></i>${esc(cert.badgeTitle)}</span>` : ''}
+          <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${LEVEL_BADGE_CLS[item.level]}">${esc(item.level)}</span>
+          <button type="button" onclick="removeCert('${item.certId}')" class="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-blush hover:text-passion transition cursor-pointer" title="Remove from checklist" aria-label="Remove ${esc(cert.name)} from checklist">
+            <i data-lucide="x" aria-hidden="true" class="ic-sm"></i>
+          </button>
         </div>
-      </label>`;
+      </div>`;
   }).join('');
 
-  /* Render Unlockable Badges with celebration spring on newly unlocked badge */
-  $('#badges-grid').innerHTML = CHECKLIST.map((item, idx) => {
-    const unlocked = state.checklist[idx];
-    const justUnlocked = unlocked && idx === state.lastUnlockedBadge;
+  /* Render Unlockable Badges for items in the checklist */
+  $('#badges-grid').innerHTML = state.checklist.map(item => {
+    const cert = CERTS[item.certId];
+    if (!cert) return '';
+    const unlocked = item.done;
+    const justUnlocked = unlocked && item.certId === state.lastUnlockedBadge;
     const infoMsg = unlocked
-      ? `${item.badgeTitle} (Unlocked): ${item.badgeDesc}`
-      : `${item.badgeTitle} (Locked): Complete "${item.name}" in the checklist above to unlock.`;
+      ? `${cert.badgeTitle} (Unlocked): ${cert.badgeDesc}`
+      : `${cert.badgeTitle} (Locked): Tick off "${cert.name}" in your checklist above to unlock.`;
     return `
       <button type="button" onclick="toast('${esc(infoMsg)}')"
         class="${justUnlocked ? 'badge-just-unlocked' : ''} flex min-h-11 w-full min-w-0 items-start sm:items-center gap-3 rounded-xl border p-3 text-left transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-passion ${unlocked ? 'border-passion/40 bg-white shadow-sm' : 'border-line bg-white/60 opacity-75 hover:opacity-100'}">
         <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl ${unlocked ? 'bg-gradient-to-br from-passion to-energy text-white' : 'bg-canvas text-muted'}">
-          <i data-lucide="${item.badgeIcon}" aria-hidden="true" class="ic-md"></i>
+          <i data-lucide="${cert.badgeIcon}" aria-hidden="true" class="ic-md"></i>
         </span>
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-            <span class="text-xs font-bold leading-snug break-words ${unlocked ? 'text-inspire' : 'text-enrich'}">${esc(item.badgeTitle)}</span>
+            <span class="text-xs font-bold leading-snug break-words ${unlocked ? 'text-inspire' : 'text-enrich'}">${esc(cert.badgeTitle)}</span>
             ${unlocked ? '<span class="shrink-0 rounded-full bg-blush px-2 py-0.5 text-[11px] font-semibold text-hope">Unlocked</span>' : '<span class="shrink-0 text-[11px] font-medium text-muted">Locked</span>'}
           </div>
-          <p class="mt-1 text-xs leading-snug text-muted break-words">${esc(item.badgeDesc)}</p>
+          <p class="mt-1 text-xs leading-snug text-muted break-words">${esc(cert.badgeDesc)}</p>
         </div>
       </button>`;
   }).join('');
@@ -2363,23 +3086,29 @@ function renderChecklistAndBadges() {
   icons($('#page-skills'));
 }
 
-/* Ticking off checklist items moves the Roadmap Avatar & Footprints closer to the next Month! */
-function toggleChecklistItem(idx) {
-  state.checklist[idx] = !state.checklist[idx];
-  state.lastUnlockedBadge = state.checklist[idx] ? idx : -1;
-  const doneCount = state.checklist.filter(Boolean).length;
+/* Ticking off checklist items moves the Roadmap Avatar & Footprints by the cert's level weight (capped at 24m) */
+function toggleChecklistItem(certId) {
+  let item = state.checklist.find(x => x.certId === certId);
+  if (!item && typeof certId === 'number') {
+    item = state.checklist[certId];
+  }
+  if (!item) return;
 
-  // Map 0..4 completed checklist items to Month 5.8 -> 10.5 -> 15.0 -> 19.5 -> 24.0
-  const monthSteps = [5.8, 10.5, 15.0, 19.5, 24.0];
-  state.month = monthSteps[doneCount];
+  item.done = !item.done;
+  state.lastUnlockedBadge = item.done ? item.certId : null;
+  recalcMonth();
 
-  renderChecklistAndBadges();
+  renderSkillsQuest();
   renderRoadmapCards();
   updateMap(true);
 
-  const item = CHECKLIST[idx];
-  if (state.checklist[idx]) {
-    toast(`Badge Unlocked: "${item.badgeTitle}"! Roadmap advanced to Month ${displayMonth()} of 24.`);
+  const cert = CERTS[item.certId];
+  if (item.done) {
+    if (displayMonth() >= 24) {
+      toast(`Badge Unlocked: "${cert.badgeTitle}"! Summit reached — Month 24 of 24!`);
+    } else {
+      toast(`Badge Unlocked: "${cert.badgeTitle}"! Roadmap advanced to Month ${displayMonth()} of 24.`);
+    }
   } else {
     toast(`Roadmap updated to Month ${displayMonth()} of 24.`);
   }
@@ -2604,11 +3333,20 @@ function buildSearchIndex() {
     { t: 'Your Graduate Roadmap', k: 'Page · Roadmap', go: () => nav('roadmap') },
     { t: 'Skills Quest & Certifications', k: 'Page · Skills Quest', go: () => nav('skills') },
     { t: 'Inside My Programme (First 30 Days & Network)', k: 'Page · Inside My Programme', go: () => nav('inside') },
-    { t: 'Generation Africa (Gen A)', k: 'Page · Gen A', go: () => nav('gena') }
+    { t: 'Generation Africa (Gen A)', k: 'Page · Gen A', go: () => nav('gena') },
+    { t: 'Absa Learning Portal (Mandatory Compliance Training)', k: 'Platform · Skills Quest', go: () => { nav('skills'); toast('Opening Absa Learning Portal...'); } },
+    { t: 'Udemy Business (On-Demand Courses & Labs)', k: 'Platform · Skills Quest', go: () => { nav('skills'); toast('Opening Udemy Business learning portal...'); } },
+    { t: 'Workday (Study Leave, HR & Career Profile)', k: 'Platform · Skills Quest', go: () => { nav('skills'); toast('Opening Workday portal...'); } }
   ];
-  SKILLS.forEach(c => c.items.forEach(s => {
-    idx.push({ t: s.name, k: `Skill · ${c.label}`, go: () => { state.cluster = c.id; renderSkillsQuest(); nav('skills'); } });
-  }));
+  currentSpecs().forEach(c => {
+    idx.push({ t: c.label, k: 'Specialisation · Skills Quest', go: () => { state.spec = c.id; renderSkillsQuest(); nav('skills'); } });
+    c.certs.forEach(entry => {
+      const s = CERTS[entry.certId];
+      if (s) {
+        idx.push({ t: s.name, k: `${entry.level} · ${c.label}`, go: () => { state.spec = c.id; renderSkillsQuest(); nav('skills'); } });
+      }
+    });
+  });
   MILESTONES.forEach(m => {
     idx.push({ t: `${m.title}: ${m.sub}`, k: 'Roadmap Milestone', go: () => { nav('roadmap'); openRoadmapDrawer(); } });
   });
@@ -2667,16 +3405,33 @@ function init() {
 
   const params = new URLSearchParams(location.search);
   const demo = params.get('demo');
+  const demoProg = params.get('prog') || 'cib';
+  const seed = params.get('seed');
   const hashPage = location.hash.replace(/^#\/?/, '').trim();
   if (demo === 'popup') { scrollToProgrammes(); }
-  else if (demo === 'roadmap') { selectProg('cib', { silent: true, skipFocus: true }); }
-  else if (demo === 'drawer') { selectProg('cib', { silent: true, skipFocus: true }); openRoadmapDrawer(); }
-  else if (demo === 'skills') { selectProg('cib', { silent: true, skipFocus: true }); toggleChecklistItem(0); toggleChecklistItem(1); nav('skills', { skipFocus: true }); }
-  else if (demo === 'inside') { selectProg('cib', { silent: true, skipFocus: true }); nav('inside', { skipFocus: true }); }
-  else if (demo === 'gena') { selectProg('cib', { silent: true, skipFocus: true }); nav('gena', { skipFocus: true }); }
+  else if (demo === 'roadmap') { selectProg(demoProg, { silent: true, skipFocus: true }); }
+  else if (demo === 'drawer') { selectProg(demoProg, { silent: true, skipFocus: true }); openRoadmapDrawer(); }
+  else if (demo === 'skills') { selectProg(demoProg, { silent: true, skipFocus: true }); nav('skills', { skipFocus: true }); }
+  else if (demo === 'inside') { selectProg(demoProg, { silent: true, skipFocus: true }); nav('inside', { skipFocus: true }); }
+  else if (demo === 'gena') { selectProg(demoProg, { silent: true, skipFocus: true }); nav('gena', { skipFocus: true }); }
   else if (['roadmap', 'skills', 'inside', 'gena'].includes(hashPage)) {
-    selectProg('cib', { silent: true, skipFocus: true });
+    selectProg(demoProg, { silent: true, skipFocus: true });
     nav(hashPage, { fromHash: true, skipFocus: true });
+  }
+  if (seed === 'partial' && state.prog) {
+    const specs = currentSpecs();
+    if (specs[0]) {
+      startCert(specs[0].certs[0].certId, specs[0].id, { silent: true, done: true });
+      startCert(specs[0].certs[1].certId, specs[0].id, { silent: true, done: false });
+    }
+  } else if (seed === 'summit' && state.prog) {
+    const specs = currentSpecs();
+    if (specs[0] && specs[1]) {
+      startCert(specs[0].certs[0].certId, specs[0].id, { silent: true, done: true }); // +4m Foundational
+      startCert(specs[1].certs[0].certId, specs[1].id, { silent: true, done: true }); // +4m Foundational
+      startCert(specs[0].certs[1].certId, specs[0].id, { silent: true, done: true }); // +6m Intermediate
+      startCert(specs[0].certs[2].certId, specs[0].id, { silent: true, done: true }); // +10m Advanced => 24m Summit!
+    }
   }
 }
 
